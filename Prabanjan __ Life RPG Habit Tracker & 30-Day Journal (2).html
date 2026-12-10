@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prabanjan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF for 1-Month Reflection Journal PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Luminous Light-Slate & Cream Canvas with Animated Aurora Mesh */
+    body {
+      background-color: #FAF9F6;
+      color: #0F172A;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .aurora-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 82% 68%, rgba(16, 185, 129, 0.13) 0%, transparent 46%),
+        radial-gradient(circle at 16% 85%, rgba(245, 158, 11, 0.13) 0%, transparent 44%),
+        linear-gradient(180deg, #FDFCFA 0%, #F4F7FB 50%, #F8FAFC 100%);
+      animation: auroraFloat 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: scale(1) translate(0px, 0px); }
+      50% { transform: scale(1.03) translate(-12px, 8px); }
+      100% { transform: scale(1) translate(10px, -8px); }
+    }
+
+    /* Elevated White Glass Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(79, 70, 229, 0.05);
+    }
+
+    /* Vibrant Gradient Name Typography */
+    .name-gradient {
+      background: linear-gradient(125deg, #4F46E5 0%, #06B6D4 48%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Smooth XP & Completion Bar Transitions */
+    .bar-smooth {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 30-Day Glowing Streak Boxes (Emerald-Cyan Neon Glow) */
+    .streak-box-glow {
+      background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+      border-color: #34D399;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55), 0 4px 12px rgba(6, 182, 212, 0.35);
+    }
+    .streak-box-idle {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+      color: #64748B;
+    }
+    .streak-box-idle:hover {
+      border-color: #A5B4FC;
+      background: #EEF2FF;
+      color: #4338CA;
+    }
+
+    /* Confetti Particle Celebration */
+    @keyframes confettiDrop {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(150px) rotate(540deg); opacity: 0; }
+    }
+    .confetti-bit {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiDrop 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Clean Print Fallback */
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; }
+      .aurora-mesh, #app-shell, #toast-stack, #custom-modal { display: none !important; }
+      #print-fallback-sheet { display: block !important; padding: 20px; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/20 selection:text-indigo-950 pb-16">
+
+  <!-- Animated Soft Aurora Mesh Background -->
+  <div class="aurora-mesh"></div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Interactive Modal (Used for Semester Date Edit, Confirmations, & Journal Drawer) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+        <h3 id="modal-title" class="font-display text-lg font-extrabold text-slate-900">Modal</h3>
+        <button id="modal-close-btn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700"></div>
+      <div id="modal-footer" class="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Offline Print Fallback Sheet -->
+  <div id="print-fallback-sheet" class="hidden"></div>
+
+  <!-- ==================== MAIN TOP-TO-BOTTOM APPLICATION ==================== -->
+  <div id="app-shell" class="max-w-[920px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-6">
+
+    <!-- 1. HEADER (CENTERED NAME ONLY) -->
+    <header class="text-center py-1">
+      <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight name-gradient inline-block">
+        Prabanjan
+      </h1>
+    </header>
+
+    <!-- 2. 30-DAY DAILY-SHUFFLED MOTIVATIONAL QUOTE CARD -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"></div>
+      <p id="quote-text" class="font-display text-base sm:text-lg font-semibold text-slate-800 leading-relaxed max-w-2xl mx-auto">
+        "Loading daily inspiration..."
+      </p>
+      <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+        <span id="quote-day-badge" class="font-mono text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+          Day 1 of 30 • Discipline
+        </span>
+        <button
+          id="shuffle-quote-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-700 bg-slate-100 hover:bg-indigo-50 px-3 py-1 rounded-full transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Shuffle Quote
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. XP & LEVEL PROGRESSION BLOCK -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="rpg-level-badge" class="px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-mono text-sm font-bold shadow-md shadow-indigo-500/20">
+            Level 1
+          </span>
+          <div>
+            <div id="rpg-rank-title" class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+              Novice Engineer
+            </div>
+            <div class="text-xs text-slate-500">
+              Total XP Earned: <span id="rpg-total-xp" class="font-mono font-bold text-slate-700">0</span> XP
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 font-mono">
+          <span id="rpg-today-xp" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold">
+            +0 XP Today
+          </span>
+          <span id="rpg-level-fraction" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">
+            0 / 250 XP
+          </span>
+        </div>
+      </div>
+
+      <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/80">
+        <div id="rpg-xp-bar" class="bar-smooth h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- 4. 3-CARD STAT STRIP -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <!-- Card 1: Daily Streak -->
+      <div class="glass-card rounded-3xl p-5 flex items-center justify-between sm:flex-col sm:items-center sm:text-center">
+        <div class="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-bold text-amber-600">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-600">
+            &#x1F525;
+          </span>
+          <span>Daily Streak</span>
+        </div>
+        <div class="sm:mt-2 flex items-baseline gap-1.5">
+          <span id="stat-streak-count" class="font-mono text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs font-semibold text-slate-500">Days</span>
+        </div>
+        <span id="stat-streak-status" class="hidden sm:inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+          Need &gt;80% Today
+        </span>
+      </div>
+
+      <!-- Card 2: Days Left for GATE (Feb 6, 2027) -->
+      <div class="glass-card rounded-3xl p-5 flex items-center justify-between sm:flex-col sm:items-center sm:text-center">
+        <div class="text-xs font-mono uppercase tracking-wider font-bold text-indigo-600">
+          Days Left for GATE
+        </div>
+        <div class="sm:mt-2 flex items-baseline gap-1.5">
+          <span id="stat-gate-days" class="font-mono text-2xl sm:text-3xl font-extrabold text-indigo-600">--</span>
+          <span class="text-xs font-semibold text-slate-500">Days</span>
+        </div>
+        <span class="hidden sm:inline-block mt-1.5 text-[11px] font-mono text-slate-400">
+          Feb 06, 2027
+        </span>
+      </div>
+
+      <!-- Card 3: Days Left for Semester (May 15, 2027 - Editable) -->
+      <button
+        id="edit-sem-date-btn"
+        type="button"
+        title="Click to customize semester end date"
+        class="glass-card rounded-3xl p-5 flex items-center justify-between sm:flex-col sm:items-center sm:text-center hover:border-emerald-300 transition group cursor-pointer text-left"
+      >
+        <div class="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-bold text-emerald-600">
+          <span>Days Left for Semester</span>
+          <svg class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        </div>
+        <div class="sm:mt-2 flex items-baseline gap-1.5">
+          <span id="stat-sem-days" class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-600">--</span>
+          <span class="text-xs font-semibold text-slate-500">Days</span>
+        </div>
+        <span id="stat-sem-subdate" class="hidden sm:inline-block mt-1.5 text-[11px] font-mono text-slate-400">
+          May 15, 2027
+        </span>
+      </button>
+    </section>
+
+    <!-- 5. BIG EDITABLE DAILY SCHEDULE BOX (STRICT >80% STREAK RULE + SAVE STREAK) -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+
+      <!-- Header, Date, & Live Completion Progress -->
+      <div class="space-y-3 pb-4 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-slate-900">
+              Daily Schedule
+            </h2>
+            <p id="schedule-date-display" class="font-mono text-xs text-slate-500 mt-0.5">
+              Today
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="schedule-pct-badge" class="px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 border border-slate-200">
+              0.0% (0/11)
+            </span>
+            <button
+              id="add-block-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+              <span>+ Add Block</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Streak Rule Banner + Visual 80% Marker Progress Bar -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-800">
+              Streak Rule: Progress must be <span class="text-indigo-600 font-mono">&gt; 80%</span> to earn &amp; save today's streak
+            </span>
+            <span id="streak-threshold-pill" class="font-mono font-bold text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
+              Locked (&le; 80%)
+            </span>
+          </div>
+
+          <!-- Progress Bar with 80% Threshold Tick -->
+          <div class="relative w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+            <div id="schedule-progress-fill" class="bar-smooth h-full rounded-full bg-gradient-to-r from-amber-400 via-cyan-500 to-emerald-500" style="width: 0%;"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/70 z-10" style="left: 80%;" title="80% Threshold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Checklist Items -->
+      <div id="schedule-list" class="space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Inline Alert Box for Streak Rule Feedback (No alert() used) -->
+      <div id="streak-inline-alert" class="hidden rounded-2xl p-4 border text-xs sm:text-sm font-semibold flex items-start justify-between gap-3">
+        <div id="streak-inline-alert-text" class="leading-relaxed"></div>
+        <button id="dismiss-inline-alert" type="button" class="text-current opacity-60 hover:opacity-100 font-bold shrink-0">
+          &times;
+        </button>
+      </div>
+
+      <!-- Save Streak & Day Rollover Controls -->
+      <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          id="save-streak-btn"
+          type="button"
+          class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-600 hover:to-cyan-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span id="save-streak-btn-label">Save Today's Streak</span>
+        </button>
+
+        <button
+          id="complete-reset-tomorrow-btn"
+          type="button"
+          class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Complete Day &amp; Reset for Tomorrow</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. 30-DAY GLOWING STREAK GRID -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-xl font-extrabold text-slate-900">
+            30-Day Streak Grid
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Each box lights up with an emerald-cyan glow whenever you save a &gt;80% day.
+          </p>
+        </div>
+        <span id="streak-grid-badge" class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          0 / 30 Days Lit
+        </span>
+      </div>
+
+      <div id="thirty-day-streak-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-2.5">
+        <!-- 30 numbered boxes populated by JS -->
+      </div>
+    </section>
+
+    <!-- 7. DAILY CAPTAIN'S LOG -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-xl font-extrabold text-slate-900">
+            Daily Captain's Log
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Quick engineering/study notes &amp; tomorrow's 6:00 AM GATE target (auto-saved).
+          </p>
+        </div>
+        <span id="captain-autosave-indicator" class="font-mono text-xs font-bold text-emerald-600 opacity-0 transition-opacity">
+          Saved
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="captain-gate-target" class="block text-xs font-bold text-indigo-700 mb-1.5">
+            Tomorrow's 6:00 AM GATE Target
+          </label>
+          <input
+            id="captain-gate-target"
+            type="text"
+            placeholder="e.g., Network Theory: 3 Thevenin & Transient PYQs"
+            class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition"
+          />
+        </div>
+        <div>
+          <label for="captain-notes" class="block text-xs font-bold text-cyan-700 mb-1.5">
+            Quick Engineering / Study Notes
+          </label>
+          <textarea
+            id="captain-notes"
+            rows="2"
+            placeholder="Jot down key takeaways, blockers solved, or lab progress..."
+            class="w-full bg-slate-50 border border-slate-200 focus:border-cyan-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Recent Log History Pills -->
+      <div id="captain-history-wrap" class="pt-2 space-y-2 hidden">
+        <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">
+          Recent Captain's Logs
+        </div>
+        <div id="captain-history-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- 8. 4-QUESTION DAILY REFLECTION JOURNAL + 1-MONTH PDF DOWNLOAD -->
+    <section class="glass-card rounded-3xl p-5 sm:p-8 space-y-6 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-slate-900">
+            Daily Reflection Journal
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Record your daily check-in across a 30-day cycle and export the full month as a formatted PDF.
+          </p>
+        </div>
+
+        <button
+          id="view-journal-entries-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-bold transition flex items-center gap-2 self-start sm:self-auto"
+        >
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span id="journal-count-label">View Saved Entries (0/30 Days)</span>
+        </button>
+      </div>
+
+      <form id="reflection-journal-form" class="space-y-6">
+        <!-- Question 1 -->
+        <div class="space-y-2.5">
+          <label class="block font-display text-base font-bold text-slate-900">
+            1. How did you feel today?
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-q="q1" data-val="Energized" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x26A1; Energized</button>
+            <button type="button" data-q="q1" data-val="Focused" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F3AF; Focused</button>
+            <button type="button" data-q="q1" data-val="Calm" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F33F; Calm</button>
+            <button type="button" data-q="q1" data-val="Tired" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F50B; Tired</button>
+            <button type="button" data-q="q1" data-val="Low" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F327;&#xFE0F; Low</button>
+          </div>
+          <textarea
+            id="journal-q1-text"
+            rows="2"
+            placeholder="Write a few lines about your energy and mood today..."
+            class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="space-y-2">
+          <label for="journal-q2-text" class="block font-display text-base font-bold text-slate-900">
+            2. What are you grateful for today?
+          </label>
+          <textarea
+            id="journal-q2-text"
+            rows="2"
+            placeholder="List anything or anyone you are grateful for today..."
+            class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="space-y-2.5">
+          <label class="block font-display text-base font-bold text-slate-900">
+            3. Are you satisfied with your day?
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-q="q3" data-val="Yes, Fully" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x2705; Yes, Fully</button>
+            <button type="button" data-q="q3" data-val="Mostly Yes" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F44D; Mostly Yes</button>
+            <button type="button" data-q="q3" data-val="Somewhat" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F7E1; Somewhat</button>
+            <button type="button" data-q="q3" data-val="Not Yet" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F504; Not Yet</button>
+          </div>
+          <textarea
+            id="journal-q3-text"
+            rows="2"
+            placeholder="Why or why not? What stood out today?"
+            class="w-full bg-slate-50 border border-slate-200 focus:border-cyan-500 focus:bg-white rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="space-y-2.5">
+          <label class="block font-display text-base font-bold text-slate-900">
+            4. Are you feeling stressed or anxious?
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-q="q4" data-val="Calm & Grounded" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F9D8; Calm &amp; Grounded</button>
+            <button type="button" data-q="q4" data-val="Slightly Stressed" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x26A0;&#xFE0F; Slightly Stressed</button>
+            <button type="button" data-q="q4" data-val="Anxious" class="j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">&#x1F4AD; Anxious</button>
+          </div>
+          <textarea
+            id="journal-q4-text"
+            rows="2"
+            placeholder="Write down any worries, deadlines, or pressure to clear your head..."
+            class="w-full bg-slate-50 border border-slate-200 focus:border-amber-500 focus:bg-white rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Journal Save & PDF Export Buttons -->
+        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            type="submit"
+            class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>Save Today's Journal Entry</span>
+          </button>
+
+          <button
+            id="download-monthly-pdf-btn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-sm shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Download 1-Month Journal as PDF</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUBTLE FOOTER WITH JSON BACKUP / RESTORE -->
+    <footer class="pt-2 pb-6 text-center space-y-2">
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">
+        <span>Auto-saved locally in browser storage</span>
+        <span>&bull;</span>
+        <button id="backup-restore-link" type="button" class="font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2 transition">
+          Backup / Restore Data (JSON)
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'prabanjan_rpg_tracker_80pct_v3';
+
+      // 30 Curated Motivational Quotes (Discipline, Consistency, Engineering, Mastery)
+      const QUOTES_30 = [
+        { text: "Small disciplines repeated with consistency every day lead to great achievements gained slowly over time.", tag: "Consistency" },
+        { text: "You do not rise to the level of your goals. You fall to the level of your systems.", tag: "Systems" },
+        { text: "Protect the first forty minutes of your morning, and the rest of the day cannot defeat you.", tag: "Discipline" },
+        { text: "The impediment to action advances action. What stands in the way becomes the way.", tag: "Engineering" },
+        { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", tag: "Mastery" },
+        { text: "One solved problem before sunrise is worth ten intentions after midnight.", tag: "Consistency" },
+        { text: "An engineer masters the fundamentals until complex problems look simple.", tag: "Engineering" },
+        { text: "Discipline is choosing between what you want now and what you want most.", tag: "Discipline" },
+        { text: "Never break the chain twice. Show up even on your tired days.", tag: "Consistency" },
+        { text: "Focus on the step in front of you, not the whole staircase.", tag: "Mastery" },
+        { text: "Consistency beats intensity when intensity cannot be sustained for six months.", tag: "Consistency" },
+        { text: "First say to yourself what you would be; and then do what you have to do.", tag: "Discipline" },
+        { text: "Amateurs sit and wait for inspiration; professionals get up and execute the schedule.", tag: "Discipline" },
+        { text: "Prepare tomorrow's desk tonight so morning willpower is never wasted.", tag: "Systems" },
+        { text: "Signal over noise: cut distractions and amplify what moves the needle.", tag: "Engineering" },
+        { text: "A river cuts through rock not because of its power, but because of its persistence.", tag: "Consistency" },
+        { text: "To be everywhere is to be nowhere. Master one time block at a time.", tag: "Mastery" },
+        { text: "Every circuit begins with a single clean connection; every rank begins with a single clean hour.", tag: "Engineering" },
+        { text: "Your future self is watching you right now through your daily choices.", tag: "Discipline" },
+        { text: "Simplicity is about subtracting the obvious and adding the meaningful.", tag: "Engineering" },
+        { text: "Waste no more time arguing about what a good engineer should be. Be one.", tag: "Engineering" },
+        { text: "The secret of your future is hidden in your daily routine.", tag: "Consistency" },
+        { text: "Precision in small habits produces calm confidence under exam pressure.", tag: "Mastery" },
+        { text: "Success is the sum of small efforts, repeated day in and day out.", tag: "Consistency" },
+        { text: "Do not wish for an easier semester; build the habits to master a demanding one.", tag: "Discipline" },
+        { text: "Rest when it is time to rest; work when it is time to work.", tag: "Systems" },
+        { text: "Clarity comes from action, not from overthinking.", tag: "Discipline" },
+        { text: "Eighty percent execution every single day outpaces sporadic perfection.", tag: "Mastery" },
+        { text: "Thirty days of unbroken execution changes who you believe you are.", tag: "Consistency" },
+        { text: "Finish strong: every completed block is a vote for the engineer you are becoming.", tag: "Mastery" }
+      ];
+
+      // RPG Rank Progression
+      const RANKS = [
+        { minLevel: 1, title: 'Novice Engineer' },
+        { minLevel: 3, title: 'Circuit Apprentice' },
+        { minLevel: 6, title: 'Systems Builder' },
+        { minLevel: 10, title: 'Signal Strategist' },
+        { minLevel: 15, title: 'GATE Contender' },
+        { minLevel: 22, title: 'Silicon Architect' },
+        { minLevel: 30, title: 'Mastery' }
+      ];
+
+      // Exact 11 Default Time Blocks
+      const DEFAULT_BLOCKS = [
+        { id: 'b_1', time: '5:30 AM – 6:00 AM', title: 'Waking Up & Chores', xp: 15, done: false },
+        { id: 'b_2', time: '6:00 AM – 6:40 AM', title: 'Exercise or GATE', xp: 30, done: false },
+        { id: 'b_3', time: '6:40 AM – 9:00 AM', title: 'College Prep & Commute', xp: 15, done: false },
+        { id: 'b_4', time: '9:00 AM – 6:00 PM', title: 'College Classes & Labs', xp: 25, done: false },
+        { id: 'b_5', time: '6:00 PM – 6:30 PM', title: 'College Recovery & Reset', xp: 10, done: false },
+        { id: 'b_6', time: '6:30 PM – 7:30 PM', title: 'Academically Oriented or GATE', xp: 30, done: false },
+        { id: 'b_7', time: '7:30 PM – 7:40 PM', title: 'Short Break', xp: 10, done: false },
+        { id: 'b_8', time: '7:40 PM – 8:30 PM', title: 'Personal Interest / Projects', xp: 25, done: false },
+        { id: 'b_9', time: '8:30 PM – 9:00 PM', title: 'Dinner', xp: 10, done: false },
+        { id: 'b_10', time: '9:00 PM – 9:40 PM', title: 'Python / Coding Practice', xp: 25, done: false },
+        { id: 'b_11', time: '9:40 PM – 10:30 PM', title: 'Tomorrow Day Preparation', xp: 20, done: false }
+      ];
+
+      // Local Calendar Date Helper (YYYY-MM-DD)
+      function getTodayKey(d = new Date()) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatPrettyDate(dateKey) {
+        const d = new Date(dateKey + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      // Deterministic Daily Shuffle across 30 Days
+      function getDailyShuffledQuote(dateKey) {
+        const indices = Array.from({ length: 30 }, (_, i) => i);
+        let seed = 20270206;
+        for (let i = indices.length - 1; i > 0; i--) {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          const j = seed % (i + 1);
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        const dayNum = Math.floor(new Date(dateKey + 'T00:00:00').getTime() / (1000 * 60 * 60 * 24));
+        const slot = ((dayNum % 30) + 30) % 30;
+        return { index: indices[slot], dayInCycle: slot + 1 };
+      }
+
+      function createDefaultState() {
+        const todayKey = getTodayKey();
+        return {
+          totalXP: 0,
+          streak: 0,
+          activeDateKey: todayKey,
+          savedStreakDates: [], // Array of 'YYYY-MM-DD' strings where >80% streak was saved
+          gateTargetDate: '2027-02-06',
+          semTargetDate: '2027-05-15',
+          quoteOffset: 0,
+          editingBlockId: null,
+          blocks: JSON.parse(JSON.stringify(DEFAULT_BLOCKS)),
+          streakGrid: Array.from({ length: 30 }, (_, i) => ({
+            dayNumber: i + 1,
+            lit: false,
+            savedDate: null,
+            pct: 0
+          })),
+          captainsLogs: {}, // { 'YYYY-MM-DD': { gateTarget, notes, updatedAt } }
+          journalEntries: [] // [{ dateKey, prettyDate, q1Choice, q1Text, q2Text, q3Choice, q3Text, q4Choice, q4Text, completionPct, earnedXP }]
+        };
+      }
+
+      let state = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.blocks) || state.blocks.length === 0) {
+            state.blocks = JSON.parse(JSON.stringify(DEFAULT_BLOCKS));
+          }
+          if (!Array.isArray(state.streakGrid) || state.streakGrid.length !== 30) {
+            state.streakGrid = createDefaultState().streakGrid;
+          }
+          if (!Array.isArray(state.savedStreakDates)) {
+            state.savedStreakDates = [];
+          }
+          if (!Array.isArray(state.journalEntries)) {
+            state.journalEntries = [];
+          }
+        }
+      } catch (err) {
+        console.error('Error loading saved state:', err);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Error saving state:', err);
+        }
+      }
+
+      // Automatic Midnight Rollover Check
+      function checkCalendarRollover() {
+        const todayKey = getTodayKey();
+        if (state.activeDateKey !== todayKey) {
+          state.blocks.forEach((b) => { b.done = false; });
+          state.activeDateKey = todayKey;
+          state.quoteOffset = 0;
+          state.editingBlockId = null;
+          saveState();
+        }
+      }
+
+      // Toast Notification Helper
+      function showToast(msg, variant = 'indigo') {
+        const stack = document.getElementById('toast-stack');
+        const toast = document.createElement('div');
+        const styles = {
+          indigo: 'bg-white border-indigo-200 text-indigo-950 shadow-indigo-500/10',
+          emerald: 'bg-white border-emerald-200 text-emerald-950 shadow-emerald-500/10',
+          amber: 'bg-white border-amber-200 text-amber-950 shadow-amber-500/10',
+          rose: 'bg-white border-rose-200 text-rose-950 shadow-rose-500/10'
+        };
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${styles[variant] || styles.indigo}`;
+        toast.textContent = msg;
+        stack.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // Celebratory Confetti Burst
+      function triggerConfetti() {
+        const colors = ['#4F46E5', '#06B6D4', '#10B981', '#F59E0B', '#EC4899'];
+        for (let i = 0; i < 40; i++) {
+          const bit = document.createElement('div');
+          bit.className = 'confetti-bit';
+          bit.style.left = Math.random() * 100 + 'vw';
+          bit.style.top = (Math.random() * 20 + 6) + 'vh';
+          bit.style.backgroundColor = colors[i % colors.length];
+          bit.style.animationDelay = (Math.random() * 0.25) + 's';
+          document.body.appendChild(bit);
+          setTimeout(() => bit.remove(), 1750);
+        }
+      }
+
+      // Custom Modal Controller
+      function openModal({ title, bodyHTML, actions = [] }) {
+        const modal = document.getElementById('custom-modal');
+        document.getElementById('modal-title').textContent = title;
+        const bodyEl = document.getElementById('modal-body');
+        bodyEl.innerHTML = bodyHTML;
+        const footerEl = document.getElementById('modal-footer');
+        footerEl.innerHTML = '';
+
+        const close = () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        };
+        document.getElementById('modal-close-btn').onclick = close;
+
+        actions.forEach((act) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = act.label;
+          btn.className = act.className || 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+          btn.onclick = () => (act.onClick ? act.onClick(close, bodyEl) : close());
+          footerEl.appendChild(btn);
+        });
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      // Completion Stats Helper
+      function getCompletionStats() {
+        const total = state.blocks.length;
+        const doneCount = state.blocks.filter((b) => b.done).length;
+        const exactPct = total > 0 ? (doneCount / total) * 100 : 0;
+        const displayPct = Math.round(exactPct * 10) / 10; // 1 decimal place (e.g. 81.8%)
+        const passesRule = exactPct > 80; // STRICTLY > 80%
+        const minRequiredCount = total > 0 ? Math.floor(total * 0.8) + 1 : 1;
+        return { total, doneCount, exactPct, displayPct, passesRule, minRequiredCount };
+      }
+
+      function getLevelStats(totalXP) {
+        const perLevel = 250;
+        const level = Math.floor(totalXP / perLevel) + 1;
+        const currentInLevel = totalXP % perLevel;
+        const pct = Math.min(100, Math.round((currentInLevel / perLevel) * 100));
+        let rank = RANKS[0].title;
+        for (const r of RANKS) {
+          if (level >= r.minLevel) rank = r.title;
+        }
+        return { level, currentInLevel, perLevel, pct, rank };
+      }
+
+      // ==================== RENDER SECTIONS ====================
+
+      function renderQuoteCard() {
+        const { index, dayInCycle } = getDailyShuffledQuote(state.activeDateKey);
+        const idx = (index + state.quoteOffset) % QUOTES_30.length;
+        const q = QUOTES_30[idx];
+        document.getElementById('quote-text').textContent = `"${q.text}"`;
+        document.getElementById('quote-day-badge').textContent = `Day ${dayInCycle} of 30 • ${q.tag}`;
+      }
+
+      function renderXPBlock() {
+        const { level, currentInLevel, perLevel, pct, rank } = getLevelStats(state.totalXP);
+        const todayXP = state.blocks.reduce((sum, b) => sum + (b.done ? Number(b.xp) || 0 : 0), 0);
+
+        document.getElementById('rpg-level-badge').textContent = `Level ${level}`;
+        document.getElementById('rpg-rank-title').textContent = rank;
+        document.getElementById('rpg-total-xp').textContent = state.totalXP.toLocaleString();
+        document.getElementById('rpg-today-xp').textContent = `+${todayXP} XP Today`;
+        document.getElementById('rpg-level-fraction').textContent = `${currentInLevel} / ${perLevel} XP`;
+        document.getElementById('rpg-xp-bar').style.width = `${pct}%`;
+      }
+
+      function renderStatStrip() {
+        const { passesRule, displayPct } = getCompletionStats();
+        const isSavedToday = state.savedStreakDates.includes(state.activeDateKey);
+
+        document.getElementById('stat-streak-count').textContent = state.streak;
+
+        const statusEl = document.getElementById('stat-streak-status');
+        if (isSavedToday) {
+          statusEl.textContent = 'Saved Today!';
+          statusEl.className = 'hidden sm:inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        } else if (passesRule) {
+          statusEl.textContent = `Ready (${displayPct}% > 80%)`;
+          statusEl.className = 'hidden sm:inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-200';
+        } else {
+          statusEl.textContent = `Need >80% (${displayPct}%)`;
+          statusEl.className = 'hidden sm:inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+        }
+
+        // GATE Countdown (Feb 6, 2027)
+        const now = new Date();
+        const gateDate = new Date((state.gateTargetDate || '2027-02-06') + 'T09:00:00');
+        const gateDays = Math.max(0, Math.ceil((gateDate - now) / (1000 * 60 * 60 * 24)));
+        document.getElementById('stat-gate-days').textContent = gateDays;
+
+        // Semester Countdown (May 15, 2027 default, customizable)
+        const semDate = new Date((state.semTargetDate || '2027-05-15') + 'T17:00:00');
+        const semDays = Math.max(0, Math.ceil((semDate - now) / (1000 * 60 * 60 * 24)));
+        document.getElementById('stat-sem-days').textContent = semDays;
+        document.getElementById('stat-sem-subdate').textContent = semDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+      }
+
+      function renderScheduleBox() {
+        document.getElementById('schedule-date-display').textContent = formatPrettyDate(state.activeDateKey);
+
+        const { total, doneCount, exactPct, displayPct, passesRule } = getCompletionStats();
+        const isSavedToday = state.savedStreakDates.includes(state.activeDateKey);
+
+        document.getElementById('schedule-pct-badge').textContent = `${displayPct}% (${doneCount}/${total})`;
+        document.getElementById('schedule-progress-fill').style.width = `${Math.min(100, exactPct)}%`;
+
+        const pill = document.getElementById('streak-threshold-pill');
+        if (isSavedToday) {
+          pill.textContent = 'Today’s Streak Saved!';
+          pill.className = 'font-mono font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full';
+        } else if (passesRule) {
+          pill.textContent = `Unlocked (${displayPct}% > 80%)`;
+          pill.className = 'font-mono font-bold text-cyan-800 bg-cyan-100 px-2.5 py-0.5 rounded-full';
+        } else {
+          pill.textContent = `Locked (${displayPct}% ≤ 80%)`;
+          pill.className = 'font-mono font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full';
+        }
+
+        // Update Save Streak button state
+        const saveBtn = document.getElementById('save-streak-btn');
+        const saveBtnLabel = document.getElementById('save-streak-btn-label');
+        if (isSavedToday) {
+          saveBtn.className = 'px-6 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-default';
+          saveBtnLabel.textContent = "Today's Streak Saved!";
+        } else {
+          saveBtn.className = 'px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-600 hover:to-cyan-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2';
+          saveBtnLabel.textContent = "Save Today's Streak";
+        }
+
+        const listEl = document.getElementById('schedule-list');
+        listEl.innerHTML = '';
+
+        state.blocks.forEach((block) => {
+          const isEditing = state.editingBlockId === block.id;
+          const card = document.createElement('div');
+
+          if (isEditing) {
+            card.className = 'p-4 rounded-2xl bg-indigo-50/80 border-2 border-indigo-400 space-y-3';
+            card.innerHTML = `
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-mono font-bold text-indigo-900 mb-1">Time Window</label>
+                  <input type="text" data-field="time" value="${escapeAttr(block.time)}" class="w-full bg-white border border-indigo-200 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-6">
+                  <label class="block text-[11px] font-mono font-bold text-indigo-900 mb-1">Title</label>
+                  <input type="text" data-field="title" value="${escapeAttr(block.title)}" class="w-full bg-white border border-indigo-200 focus:border-indigo-500 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-mono font-bold text-indigo-900 mb-1">XP</label>
+                  <input type="number" min="5" max="250" step="5" data-field="xp" value="${Number(block.xp) || 15}" class="w-full bg-white border border-indigo-200 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-600 focus:outline-none" />
+                </div>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" class="cancel-edit-btn px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+                  Cancel
+                </button>
+                <button type="button" class="save-edit-btn px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white transition">
+                  Save Block
+                </button>
+              </div>
+            `;
+
+            const commit = () => {
+              const newTime = card.querySelector('[data-field="time"]').value.trim() || block.time;
+              const newTitle = card.querySelector('[data-field="title"]').value.trim() || block.title;
+              const newXP = Math.max(5, Math.min(250, parseInt(card.querySelector('[data-field="xp"]').value, 10) || block.xp));
+              if (block.done) {
+                state.totalXP = Math.max(0, state.totalXP - block.xp + newXP);
+              }
+              block.time = newTime;
+              block.title = newTitle;
+              block.xp = newXP;
+              state.editingBlockId = null;
+              saveState();
+              renderAll();
+              showToast('Schedule block updated.', 'indigo');
+            };
+
+            card.querySelector('.save-edit-btn').onclick = commit;
+            card.querySelector('.cancel-edit-btn').onclick = () => {
+              state.editingBlockId = null;
+              renderScheduleBox();
+            };
+            card.querySelectorAll('input').forEach((inp) => {
+              inp.onkeydown = (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); commit(); }
+                if (e.key === 'Escape') { state.editingBlockId = null; renderScheduleBox(); }
+              };
+            });
+
+            listEl.appendChild(card);
+            return;
+          }
+
+          card.className = `group rounded-2xl p-3.5 sm:p-4 border transition-all duration-150 flex items-center justify-between gap-3 ${
+            block.done
+              ? 'bg-emerald-50/50 border-emerald-200/90'
+              : 'bg-white border-slate-200/90 hover:border-indigo-300 hover:shadow-md hover:shadow-indigo-500/5'
+          }`;
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-3.5 flex-1 min-w-0 cursor-pointer select-none';
+
+          const checkbox = document.createElement('button');
+          checkbox.type = 'button';
+          checkbox.setAttribute('aria-label', `Toggle ${block.title}`);
+          checkbox.className = `w-6 h-6 sm:w-7 sm:h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${
+            block.done
+              ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm shadow-emerald-500/40'
+              : 'border-slate-300 bg-slate-50 group-hover:border-indigo-500'
+          }`;
+          checkbox.innerHTML = block.done
+            ? `<svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+            : '';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex-1';
+
+          const timeEl = document.createElement('div');
+          timeEl.className = 'font-mono text-xs font-semibold text-indigo-600';
+          timeEl.textContent = block.time;
+
+          const titleEl = document.createElement('div');
+          titleEl.className = `text-sm sm:text-[15px] font-semibold mt-0.5 leading-snug break-words ${
+            block.done ? 'line-through text-slate-400' : 'text-slate-800'
+          }`;
+          titleEl.textContent = block.title;
+
+          info.appendChild(timeEl);
+          info.appendChild(titleEl);
+          left.appendChild(checkbox);
+          left.appendChild(info);
+
+          left.onclick = () => toggleBlock(block);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-1.5 shrink-0';
+
+          const xpPill = document.createElement('span');
+          xpPill.className = `font-mono text-xs font-bold px-2.5 py-1 rounded-xl border ${
+            block.done
+              ? 'bg-emerald-100/80 text-emerald-700 border-emerald-200'
+              : 'bg-amber-50 text-amber-700 border-amber-200/80'
+          }`;
+          xpPill.textContent = `+${block.xp} XP`;
+          right.appendChild(xpPill);
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.title = 'Edit block';
+          editBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition';
+          editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`;
+          editBtn.onclick = (e) => {
+            e.stopPropagation();
+            state.editingBlockId = block.id;
+            renderScheduleBox();
+          };
+          right.appendChild(editBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Delete block';
+          delBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition';
+          delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (block.done) {
+              state.totalXP = Math.max(0, state.totalXP - (Number(block.xp) || 0));
+            }
+            state.blocks = state.blocks.filter((b) => b.id !== block.id);
+            saveState();
+            renderAll();
+            showToast('Schedule block removed.', 'amber');
+          };
+          right.appendChild(delBtn);
+
+          card.appendChild(left);
+          card.appendChild(right);
+          listEl.appendChild(card);
+        });
+      }
+
+      function toggleBlock(block) {
+        const prevLevel = getLevelStats(state.totalXP).level;
+        block.done = !block.done;
+        const delta = Number(block.xp) || 0;
+
+        if (block.done) {
+          state.totalXP += delta;
+          const newLevel = getLevelStats(state.totalXP).level;
+          if (newLevel > prevLevel) {
+            triggerConfetti();
+            showToast(`LEVEL UP! Reached Level ${newLevel}!`, 'emerald');
+          }
+        } else {
+          state.totalXP = Math.max(0, state.totalXP - delta);
+        }
+
+        // Hide stale inline warning if user now exceeds 80%
+        if (getCompletionStats().passesRule) {
+          document.getElementById('streak-inline-alert').classList.add('hidden');
+        }
+
+        saveState();
+        renderXPBlock();
+        renderStatStrip();
+        renderScheduleBox();
+      }
+
+      // 30-Day Glowing Streak Grid
+      function renderStreakGrid() {
+        const gridEl = document.getElementById('thirty-day-streak-grid');
+        gridEl.innerHTML = '';
+
+        let litCount = 0;
+        state.streakGrid.forEach((box) => {
+          if (box.lit) litCount++;
+
+          const tile = document.createElement('div');
+          tile.className = `aspect-square rounded-2xl border-2 flex flex-col items-center justify-center font-mono text-xs sm:text-sm font-extrabold transition-all duration-200 select-none ${
+            box.lit ? 'streak-box-glow' : 'streak-box-idle'
+          }`;
+
+          if (box.lit) {
+            tile.innerHTML = `
+              <span class="text-[11px] leading-none">Day ${box.dayNumber}</span>
+              <svg class="w-3.5 h-3.5 mt-1 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            `;
+            tile.title = `Day ${box.dayNumber} • Saved on ${box.savedDate || 'Recorded'} (${box.pct || 81}% complete)`;
+          } else {
+            tile.innerHTML = `<span>${box.dayNumber}</span>`;
+            tile.title = `Day ${box.dayNumber} • Save a >80% day to light up this tile`;
+          }
+
+          gridEl.appendChild(tile);
+        });
+
+        document.getElementById('streak-grid-badge').textContent = `${litCount} / 30 Days Lit`;
+      }
+
+      // Daily Captain's Log
+      function renderCaptainsLog() {
+        const todayEntry = state.captainsLogs[state.activeDateKey] || { gateTarget: '', notes: '' };
+        document.getElementById('captain-gate-target').value = todayEntry.gateTarget || '';
+        document.getElementById('captain-notes').value = todayEntry.notes || '';
+
+        const keys = Object.keys(state.captainsLogs)
+          .filter((k) => state.captainsLogs[k].gateTarget || state.captainsLogs[k].notes)
+          .sort((a, b) => b.localeCompare(a));
+
+        const wrap = document.getElementById('captain-history-wrap');
+        const list = document.getElementById('captain-history-list');
+
+        if (keys.length === 0) {
+          wrap.classList.add('hidden');
+          return;
+        }
+
+        wrap.classList.remove('hidden');
+        list.innerHTML = '';
+
+        keys.slice(0, 7).forEach((k) => {
+          const item = state.captainsLogs[k];
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs space-y-1';
+          row.innerHTML = `
+            <div class="font-mono font-bold text-[11px] text-slate-400">${escapeHTML(formatPrettyDate(k))}</div>
+            ${item.gateTarget ? `<div class="text-indigo-900"><strong>6:00 AM GATE:</strong> ${escapeHTML(item.gateTarget)}</div>` : ''}
+            ${item.notes ? `<div class="text-slate-600"><strong>Notes:</strong> ${escapeHTML(item.notes)}</div>` : ''}
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      let captainSaveTimer = null;
+      function onCaptainLogChange() {
+        state.captainsLogs[state.activeDateKey] = {
+          gateTarget: document.getElementById('captain-gate-target').value,
+          notes: document.getElementById('captain-notes').value,
+          updatedAt: new Date().toISOString()
+        };
+        saveState();
+        renderCaptainsLog();
+
+        const badge = document.getElementById('captain-autosave-indicator');
+        badge.classList.remove('opacity-0');
+        clearTimeout(captainSaveTimer);
+        captainSaveTimer = setTimeout(() => badge.classList.add('opacity-0'), 1500);
+      }
+
+      // 4-Question Daily Reflection Journal
+      let journalChipState = { q1: '', q3: '', q4: '' };
+
+      function refreshJournalChips() {
+        document.querySelectorAll('.j-chip').forEach((btn) => {
+          const q = btn.dataset.q;
+          const val = btn.dataset.val;
+          const active = journalChipState[q] === val;
+          btn.className = active
+            ? 'j-chip px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm transition'
+            : 'j-chip px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 hover:bg-indigo-50/60 transition';
+        });
+      }
+
+      function renderJournal() {
+        document.getElementById('journal-count-label').textContent = `View Saved Entries (${state.journalEntries.length}/30 Days)`;
+
+        const existing = state.journalEntries.find((e) => e.dateKey === state.activeDateKey);
+        if (existing) {
+          journalChipState.q1 = existing.q1Choice || '';
+          journalChipState.q3 = existing.q3Choice || '';
+          journalChipState.q4 = existing.q4Choice || '';
+          document.getElementById('journal-q1-text').value = existing.q1Text || '';
+          document.getElementById('journal-q2-text').value = existing.q2Text || '';
+          document.getElementById('journal-q3-text').value = existing.q3Text || '';
+          document.getElementById('journal-q4-text').value = existing.q4Text || '';
+        }
+        refreshJournalChips();
+      }
+
+      function escapeAttr(str) {
+        return String(str || '').replace(/"/g, '&quot;');
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+      }
+
+      function renderAll() {
+        renderQuoteCard();
+        renderXPBlock();
+        renderStatStrip();
+        renderScheduleBox();
+        renderStreakGrid();
+        renderCaptainsLog();
+        renderJournal();
+      }
+
+      // ==================== INTERACTION HANDLERS ====================
+
+      // Shuffle Quote Button
+      document.getElementById('shuffle-quote-btn').onclick = () => {
+        state.quoteOffset = (state.quoteOffset + 1) % QUOTES_30.length;
+        saveState();
+        renderQuoteCard();
+      };
+
+      // Edit Semester Date Card
+      document.getElementById('edit-sem-date-btn').onclick = () => {
+        openModal({
+          title: 'Customize Semester End Date',
+          bodyHTML: `
+            <p class="text-slate-600">Select the target end date for your 6th semester:</p>
+            <input id="modal-sem-input" type="date" value="${escapeAttr(state.semTargetDate)}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-800 focus:outline-none focus:border-emerald-500" />
+          `,
+          actions: [
+            { label: 'Cancel' },
+            {
+              label: 'Save Date',
+              className: 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition',
+              onClick: (close, body) => {
+                const val = body.querySelector('#modal-sem-input').value;
+                if (val) {
+                  state.semTargetDate = val;
+                  saveState();
+                  renderStatStrip();
+                  showToast('Semester end date updated.', 'emerald');
+                }
+                close();
+              }
+            }
+          ]
+        });
+      };
+
+      // Add New Schedule Block
+      document.getElementById('add-block-btn').onclick = () => {
+        const newId = 'b_' + Date.now();
+        state.blocks.push({
+          id: newId,
+          time: '10:30 PM – 11:00 PM',
+          title: 'Custom Focus Block',
+          xp: 20,
+          done: false
+        });
+        state.editingBlockId = newId;
+        saveState();
+        renderScheduleBox();
+      };
+
+      // Dismiss Inline Alert
+      document.getElementById('dismiss-inline-alert').onclick = () => {
+        document.getElementById('streak-inline-alert').classList.add('hidden');
+      };
+
+      // STRICT >80% SAVE TODAY'S STREAK BUTTON
+      document.getElementById('save-streak-btn').onclick = () => {
+        const { total, doneCount, displayPct, passesRule, minRequiredCount } = getCompletionStats();
+        const alertBox = document.getElementById('streak-inline-alert');
+        const alertText = document.getElementById('streak-inline-alert-text');
+
+        // Prevent duplicate double-counting on the same calendar date
+        if (state.savedStreakDates.includes(state.activeDateKey)) {
+          alertBox.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold flex items-start justify-between gap-3';
+          alertText.innerHTML = `Today's streak (${formatPrettyDate(state.activeDateKey)}) is already saved and locked in!`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+
+        // Enforce STRICTLY greater than 80% (exactPct > 80)
+        if (!passesRule) {
+          alertBox.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-300 text-amber-950 text-xs sm:text-sm font-semibold flex items-start justify-between gap-3';
+          alertText.innerHTML = `
+            Streak not applied yet: Your progress must be <strong>strictly greater than 80%</strong> (&gt; 80%), and you are currently at <strong>${displayPct}% (${doneCount}/${total} blocks)</strong>. Complete at least <strong>${minRequiredCount} of ${total}</strong> blocks to unlock and save today's streak!
+          `;
+          alertBox.classList.remove('hidden');
+          showToast(`Progress is ${displayPct}% — need > 80% to save streak.`, 'amber');
+          return;
+        }
+
+        // > 80% Achieved: Lock streak for today, light next glowing box, trigger confetti
+        state.savedStreakDates.push(state.activeDateKey);
+        state.streak += 1;
+
+        let nextBox = state.streakGrid.find((box) => !box.lit);
+        if (!nextBox) {
+          // If all 30 boxes were already lit, start a fresh 30-day cycle at Day 1
+          state.streakGrid = createDefaultState().streakGrid;
+          nextBox = state.streakGrid[0];
+        }
+        nextBox.lit = true;
+        nextBox.savedDate = state.activeDateKey;
+        nextBox.pct = displayPct;
+
+        alertBox.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-semibold flex items-start justify-between gap-3';
+        alertText.innerHTML = `
+          Streak Saved! You completed <strong>${displayPct}%</strong> (&gt;80%) today. <strong>Day ${nextBox.dayNumber}</strong> is now glowing in your 30-Day Streak Grid!
+        `;
+        alertBox.classList.remove('hidden');
+
+        saveState();
+        renderAll();
+        triggerConfetti();
+        showToast(`Today's Streak Saved! (${state.streak} Day Streak)`, 'emerald');
+      };
+
+      // Complete Day & Reset for Tomorrow Button
+      document.getElementById('complete-reset-tomorrow-btn').onclick = () => {
+        const { passesRule, displayPct } = getCompletionStats();
+        const isSavedToday = state.savedStreakDates.includes(state.activeDateKey);
+
+        const warningNote = (!isSavedToday && !passesRule)
+          ? `<p class="text-amber-700 font-semibold mt-2">Note: Today's progress is ${displayPct}% (&le; 80%), so resetting now will start tomorrow without adding to your streak.</p>`
+          : '';
+
+        openModal({
+          title: 'Complete Day & Reset Checkboxes for Tomorrow?',
+          bodyHTML: `
+            <p class="text-slate-600">This will uncheck all schedule blocks so you have a clean slate for tomorrow morning. Your Total XP, Level, Streak Grid, Captain's Logs, and Saved Journal Entries remain safely stored.</p>
+            ${warningNote}
+          `,
+          actions: [
+            { label: 'Cancel' },
+            {
+              label: 'Reset Checkboxes for Tomorrow',
+              className: 'px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition',
+              onClick: (close) => {
+                state.blocks.forEach((b) => { b.done = false; });
+                document.getElementById('streak-inline-alert').classList.add('hidden');
+                saveState();
+                renderAll();
+                showToast('Schedule checkboxes reset for a fresh day!', 'indigo');
+                close();
+              }
+            }
+          ]
+        });
+      };
+
+      // Captain's Log Listeners
+      document.getElementById('captain-gate-target').addEventListener('input', onCaptainLogChange);
+      document.getElementById('captain-notes').addEventListener('input', onCaptainLogChange);
+
+      // Journal Chip Listeners
+      document.querySelectorAll('.j-chip').forEach((btn) => {
+        btn.onclick = () => {
+          const q = btn.dataset.q;
+          const val = btn.dataset.val;
+          journalChipState[q] = journalChipState[q] === val ? '' : val;
+          refreshJournalChips();
+        };
+      });
+
+      // Save Today's Journal Entry
+      document.getElementById('reflection-journal-form').onsubmit = (e) => {
+        e.preventDefault();
+
+        const q1Text = document.getElementById('journal-q1-text').value.trim();
+        const q2Text = document.getElementById('journal-q2-text').value.trim();
+        const q3Text = document.getElementById('journal-q3-text').value.trim();
+        const q4Text = document.getElementById('journal-q4-text').value.trim();
+
+        if (!journalChipState.q1 && !q1Text && !q2Text && !journalChipState.q3 && !q3Text && !journalChipState.q4 && !q4Text) {
+          showToast('Please fill out at least one journal question before saving.', 'amber');
+          return;
+        }
+
+        const { displayPct } = getCompletionStats();
+        const earnedXP = state.blocks.reduce((sum, b) => sum + (b.done ? Number(b.xp) || 0 : 0), 0);
+
+        const entry = {
+          dateKey: state.activeDateKey,
+          prettyDate: formatPrettyDate(state.activeDateKey),
+          q1Choice: journalChipState.q1 || 'Not selected',
+          q1Text,
+          q2Text,
+          q3Choice: journalChipState.q3 || 'Not selected',
+          q3Text,
+          q4Choice: journalChipState.q4 || 'Not selected',
+          q4Text,
+          completionPct: displayPct,
+          earnedXP
+        };
+
+        const idx = state.journalEntries.findIndex((item) => item.dateKey === state.activeDateKey);
+        if (idx >= 0) {
+          state.journalEntries[idx] = entry;
+        } else {
+          state.journalEntries.push(entry);
+          state.journalEntries.sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+          if (state.journalEntries.length > 30) {
+            state.journalEntries = state.journalEntries.slice(-30);
+          }
+        }
+
+        saveState();
+        renderJournal();
+        showToast(`Journal saved for ${entry.prettyDate}!`, 'emerald');
+      };
+
+      // View Saved Entries (X/30 Days) Modal
+      document.getElementById('view-journal-entries-btn').onclick = () => {
+        const list = state.journalEntries;
+        if (list.length === 0) {
+          openModal({
+            title: 'Saved Journal Entries (0/30 Days)',
+            bodyHTML: `<p class="text-slate-500 text-center py-6">No entries saved yet. Complete today's 4 reflection questions and click <strong>Save Today's Journal Entry</strong> to begin your 30-day archive.</p>`,
+            actions: [{ label: 'Close' }]
+          });
+          return;
+        }
+
+        const html = list.slice().reverse().map((item) => `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+              <span class="font-display font-bold text-slate-900">${escapeHTML(item.prettyDate)}</span>
+              <span class="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                ${item.completionPct}% Habits • +${item.earnedXP} XP
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div><strong>Mood:</strong> ${escapeHTML(item.q1Choice)}</div>
+              <div><strong>Satisfied:</strong> ${escapeHTML(item.q3Choice)}</div>
+              <div><strong>Stress:</strong> ${escapeHTML(item.q4Choice)}</div>
+            </div>
+            ${item.q1Text ? `<p class="text-xs text-slate-600"><strong>1. How did you feel:</strong> ${escapeHTML(item.q1Text)}</p>` : ''}
+            ${item.q2Text ? `<p class="text-xs text-slate-600"><strong>2. Grateful for:</strong> ${escapeHTML(item.q2Text)}</p>` : ''}
+            ${item.q3Text ? `<p class="text-xs text-slate-600"><strong>3. Satisfaction notes:</strong> ${escapeHTML(item.q3Text)}</p>` : ''}
+            ${item.q4Text ? `<p class="text-xs text-slate-600"><strong>4. Stress / anxiety:</strong> ${escapeHTML(item.q4Text)}</p>` : ''}
+          </div>
+        `).join('');
+
+        openModal({
+          title: `Saved Journal Entries (${list.length}/30 Days)`,
+          bodyHTML: `<div class="space-y-3">${html}</div>`,
+          actions: [
+            { label: 'Close' },
+            {
+              label: 'Download 1-Month PDF',
+              className: 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition',
+              onClick: (close) => {
+                close();
+                downloadMonthlyJournalPDF();
+              }
+            }
+          ]
+        });
+      };
+
+      // Download 1-Month Journal as PDF (jsPDF)
+      function downloadMonthlyJournalPDF() {
+        const entries = state.journalEntries;
+        if (!entries || entries.length === 0) {
+          showToast('Save at least one journal entry before downloading your PDF.', 'amber');
+          return;
+        }
+
+        if (window.jspdf && window.jspdf.jsPDF) {
+          try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const margin = 42;
+            const usableW = pageW - margin * 2;
+            let y = 50;
+
+            // Header Banner
+            doc.setFillColor(79, 70, 229);
+            doc.rect(0, 0, pageW, 86, 'F');
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(20);
+            doc.text('Prabanjan — 1-Month Reflection Journal', margin, 40);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            const lvl = getLevelStats(state.totalXP).level;
+            doc.text(
+              `Saved Entries: ${entries.length} Day(s)  |  Active Streak: ${state.streak} Days  |  Level ${lvl} (${state.totalXP} XP)`,
+              margin,
+              62
+            );
+
+            y = 110;
+
+            const ensureSpace = (needed) => {
+              if (y + needed > pageH - 46) {
+                doc.addPage();
+                y = 46;
+              }
+            };
+
+            const addWrappedLine = (label, text) => {
+              if (!text) return;
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9.5);
+              const prefix = `${label}: `;
+              const prefixW = doc.getTextWidth(prefix);
+
+              doc.setFont('helvetica', 'normal');
+              const lines = doc.splitTextToSize(String(text), usableW - prefixW - 10);
+              ensureSpace(lines.length * 13 + 6);
+
+              doc.setFont('helvetica', 'bold');
+              doc.setTextColor(15, 23, 42);
+              doc.text(prefix, margin + 8, y);
+
+              doc.setFont('helvetica', 'normal');
+              doc.setTextColor(51, 65, 85);
+              doc.text(lines, margin + 8 + prefixW, y);
+              y += lines.length * 13 + 4;
+            };
+
+            entries.forEach((entry, i) => {
+              ensureSpace(120);
+
+              doc.setFillColor(241, 245, 249);
+              doc.roundedRect(margin, y - 13, usableW, 22, 4, 4, 'F');
+
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(10.5);
+              doc.setTextColor(15, 23, 42);
+              doc.text(`Day ${i + 1} — ${entry.prettyDate}`, margin + 8, y + 1);
+
+              doc.setFontSize(9);
+              doc.setTextColor(79, 70, 229);
+              const badge = `${entry.completionPct}% Habits  |  +${entry.earnedXP} XP`;
+              doc.text(badge, pageW - margin - doc.getTextWidth(badge) - 8, y + 1);
+              y += 20;
+
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9.5);
+              doc.setTextColor(5, 150, 105);
+              doc.text(
+                `Mood: ${entry.q1Choice}   |   Satisfied: ${entry.q3Choice}   |   Stress: ${entry.q4Choice}`,
+                margin + 8,
+                y
+              );
+              y += 16;
+
+              addWrappedLine('1. How did you feel today?', entry.q1Text);
+              addWrappedLine('2. What are you grateful for today?', entry.q2Text);
+              addWrappedLine('3. Satisfaction reflections', entry.q3Text);
+              addWrappedLine('4. Stress / anxiety notes', entry.q4Text);
+
+              y += 4;
+              doc.setDrawColor(226, 232, 240);
+              doc.line(margin, y, pageW - margin, y);
+              y += 18;
+            });
+
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+              doc.setPage(p);
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(8.5);
+              doc.setTextColor(148, 163, 184);
+              doc.text(`Prabanjan • Monthly Reflection Journal • Page ${p} of ${totalPages}`, margin, pageH - 22);
+            }
+
+            doc.save('Prabanjan_Monthly_Journal.pdf');
+            showToast('Prabanjan_Monthly_Journal.pdf downloaded!', 'emerald');
+            return;
+          } catch (err) {
+            console.error('PDF export error, falling back to print:', err);
+          }
+        }
+
+        // Offline Print Fallback
+        const sheet = document.getElementById('print-fallback-sheet');
+        sheet.innerHTML = `
+          <h1 style="font-size:22px;margin-bottom:4px;">Prabanjan — 1-Month Reflection Journal</h1>
+          <p style="font-size:12px;color:#475569;margin-bottom:18px;">Saved Entries: ${entries.length} | Streak: ${state.streak} Days | Total XP: ${state.totalXP}</p>
+          ${entries.map((e, i) => `
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:14px;page-break-inside:avoid;">
+              <div style="font-weight:bold;font-size:14px;margin-bottom:6px;">Day ${i + 1}: ${escapeHTML(e.prettyDate)} (${e.completionPct}% Habits, +${e.earnedXP} XP)</div>
+              <div style="font-size:12px;margin-bottom:6px;"><strong>Mood:</strong> ${escapeHTML(e.q1Choice)} | <strong>Satisfied:</strong> ${escapeHTML(e.q3Choice)} | <strong>Stress:</strong> ${escapeHTML(e.q4Choice)}</div>
+              ${e.q1Text ? `<p style="font-size:12px;margin:4px 0;"><strong>1. Feeling:</strong> ${escapeHTML(e.q1Text)}</p>` : ''}
+              ${e.q2Text ? `<p style="font-size:12px;margin:4px 0;"><strong>2. Grateful for:</strong> ${escapeHTML(e.q2Text)}</p>` : ''}
+              ${e.q3Text ? `<p style="font-size:12px;margin:4px 0;"><strong>3. Satisfaction:</strong> ${escapeHTML(e.q3Text)}</p>` : ''}
+              ${e.q4Text ? `<p style="font-size:12px;margin:4px 0;"><strong>4. Stress/Anxiety:</strong> ${escapeHTML(e.q4Text)}</p>` : ''}
+            </div>
+          `).join('')}
+        `;
+        window.print();
+      }
+
+      document.getElementById('download-monthly-pdf-btn').onclick = downloadMonthlyJournalPDF;
+
+      // Backup / Restore Data (JSON) Modal in Footer
+      document.getElementById('backup-restore-link').onclick = () => {
+        openModal({
+          title: 'Backup or Restore Progress (JSON)',
+          bodyHTML: `
+            <p class="text-slate-600">Download a portable JSON backup of your XP, >80% streaks, schedule blocks, Captain's logs, and 30-day journal entries—or restore from a previous backup file.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button id="modal-export-json" type="button" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+                Download JSON Backup
+              </button>
+              <label class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition text-center cursor-pointer border border-slate-200">
+                Upload &amp; Restore JSON
+                <input id="modal-import-json" type="file" accept=".json" class="hidden" />
+              </label>
+            </div>
+          `,
+          actions: [{ label: 'Close' }]
+        });
+
+        setTimeout(() => {
+          const exportBtn = document.getElementById('modal-export-json');
+          const importInput = document.getElementById('modal-import-json');
+
+          if (exportBtn) {
+            exportBtn.onclick = () => {
+              const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `Prabanjan_Backup_${getTodayKey()}.json`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(url);
+              showToast('JSON backup downloaded.', 'emerald');
+            };
+          }
+
+          if (importInput) {
+            importInput.onchange = (ev) => {
+              const file = ev.target.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                try {
+                  const parsed = JSON.parse(e.target.result);
+                  if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+                  state = { ...createDefaultState(), ...parsed };
+                  saveState();
+                  renderAll();
+                  document.getElementById('custom-modal').classList.add('hidden');
+                  document.getElementById('custom-modal').classList.remove('flex');
+                  showToast('Progress restored from JSON backup!', 'emerald');
+                } catch (err) {
+                  showToast('Invalid JSON backup file.', 'rose');
+                }
+              };
+              reader.readAsText(file);
+            };
+          }
+        }, 0);
+      };
+
+      // Boot Application
+      checkCalendarRollover();
+      renderAll();
+      setInterval(() => {
+        checkCalendarRollover();
+        renderStatStrip();
+      }, 60000);
+    })();
+  </script>
+</body>
+</html>
